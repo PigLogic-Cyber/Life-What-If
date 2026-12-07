@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+backup*/
+*.log
+*.local.*
+config.local.*
+credentials*
+secrets*
+saves/
+exports/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人生 What if</title>
+<style>
+:root{
+  --bg:#F4F2ED; --surface:#FFFFFF; --surface-2:#FBFAF7;
+  --ink:#1C1B19; --ink-2:#63615B; --ink-3:#8E8B84;
+  --line:#E4E1D9; --line-2:#CFCBC0;
+  --real:#185FA5; --leap:#8A5A12; --unreal:#534AB7;
+  --danger:#A32D2D;
+  --radius:12px;
+  --font-ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-read:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:22px;font-weight:500;margin:0;letter-spacing:.02em}
+h2{font-size:15px;font-weight:500;margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+textarea,input[type=text],input[type=url],input[type=password]{width:100%;font-family:var(--font-ui);font-size:14px;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:12px;resize:vertical;line-height:1.7}
+textarea:focus,input:focus{outline:2px solid var(--line-2);outline-offset:1px}
+button{font-family:var(--font-ui);font-size:14px;padding:10px 20px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--ink);color:#fff;transition:opacity .15s}
+button:hover{opacity:.85}
+button[disabled]{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+button.ghost:hover{border-color:var(--ink);opacity:1}
+select{font-family:var(--font-ui);font-size:13px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line-2);border-radius:8px;padding:9px 10px;max-width:200px}
+select:focus{outline:2px solid var(--line-2);outline-offset:1px}
+
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.masthead .sub{font-size:12px;color:var(--ink-3);margin-top:4px}
+.model-tag{font-size:11px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 24px}
+.attr .line{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+.attr .track{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.attr .fill{height:100%;background:var(--ink-2);transition:width .5s ease}
+.attr[data-key=unreal] .fill{background:var(--unreal)}
+.attr[data-key=health] .fill{background:var(--real)}
+.attr[data-key=influence] .fill{background:var(--leap)}
+
+.year-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.year-head .age{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.narrative{font-family:var(--font-read);font-size:15px;line-height:1.9;color:var(--ink);white-space:pre-wrap}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface-2);border-left:3px solid var(--line-2);
+  border-radius:10px;padding:14px 16px;cursor:pointer;display:block;width:100%;font-family:var(--font-ui);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink);background:var(--surface)}
+.opt:disabled{cursor:not-allowed;opacity:.6}
+.opt .title{font-size:14px;font-weight:500;color:var(--ink)}
+.opt .desc{font-size:12px;color:var(--ink-2);margin-top:3px;line-height:1.6}
+.opt .stake{font-size:11px;color:var(--danger);margin-top:7px;letter-spacing:.02em}
+
+.fork-tip{font-size:12px;color:var(--danger);border:1px dashed var(--line-2);border-radius:8px;padding:9px 12px;
+  background:var(--surface-2);letter-spacing:.02em}
+.timeline .txt b.fork{color:var(--danger)}
+
+.novel{font-family:var(--font-read);font-size:15px;line-height:1.95;color:var(--ink);white-space:pre-wrap;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:4px}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;border:1px solid var(--line-2);color:var(--ink-2);margin-right:6px}
+
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.timeline li:last-child{border-bottom:0}
+.timeline .yr{color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:52px}
+.timeline .txt{color:var(--ink-2);flex:1}
+.timeline .txt b{font-weight:500;color:var(--ink)}
+
+.dots::after{content:"";animation:dots 1.2s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.err{background:#FCEBEB;border:1px solid #F09595;color:#791F1F;border-radius:8px;padding:12px;font-size:13px}
+.hidden{display:none}
+.ending-mark{font-family:var(--font-read);font-size:13px;color:var(--danger);letter-spacing:.3em}
+.footer{margin-top:28px;font-size:11px;color:var(--ink-3);text-align:center}
+
+.birth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.birth-card{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-2);padding:16px}
+.birth-card[aria-pressed=true]{border:2px solid var(--real);background:#edf5fc;padding:15px}
+.birth-name{font-size:16px;font-weight:600}.birth-card .desc{font-size:12px;color:var(--ink-2)}
+.birth-stats{font-size:11px;line-height:1.9;color:var(--ink-2)}.talent{font-size:12px;color:var(--real)}
+.check{font-size:12px;color:var(--real);margin-top:10px;line-height:1.8}
+.resolution{padding:12px 16px;background:#edf5f1;border-left:3px solid #388363;white-space:pre-wrap;border-radius:6px;font-size:13px}
+#storyMemory{font-size:12px;color:var(--ink-2);margin-top:10px}
+.mem-sec{margin:0 0 12px}.mem-sec>b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:12px}
+.mem-row{line-height:1.75;white-space:pre-wrap}
+#storyMemory strong,.narrative strong,.novel strong{font-weight:600;color:var(--ink);background:#f3ecdd;padding:0 2px;border-radius:3px}
+.mbti-card{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mbti-code{font-family:var(--font-read);font-size:30px;letter-spacing:.14em;color:var(--leap)}
+.mbti-reason{flex:1;min-width:220px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.mbti-name{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.mbti-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.mbti-block{background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;padding:12px 14px}
+.mbti-block b{display:block;font-size:12px;color:var(--leap);margin-bottom:6px}
+.mbti-block p{margin:0;font-size:13px;line-height:1.8;color:var(--ink-2)}
+button:focus-visible{outline:3px solid var(--real);outline-offset:3px}
+@media(max-width:600px){.birth-grid{grid-template-columns:1fr}.wrap{padding:20px 14px 40px}.between,.masthead{flex-wrap:wrap}.row{flex-wrap:wrap}.birth-card{gap:6px}}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--leap);margin-bottom:8px}
+h1{font-family:var(--font-read);font-size:30px}.birth-name{font-family:var(--font-read)}
+.birth-card{border-top:3px solid #b39a6f;box-shadow:0 3px 10px #51482d08}.birth-card[aria-pressed=true]{border-top:3px solid var(--real);padding-top:16px}
+.attr-help{font-size:11px;color:var(--ink-2);line-height:1.6;margin-top:7px}
+.scene-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}.scene-stats b{font-size:12px;color:var(--leap)}.scene-stats p{font-size:11px;color:var(--ink-2);margin:6px 0}
+.guide{background:var(--surface-2);padding:12px 16px;border:1px dashed var(--line-2);border-radius:8px;font-size:12px}.guide p{margin:10px 0}summary{cursor:pointer}
+.model-settings{margin:16px 0}.model-settings label input:not([type=checkbox]){display:block;margin-top:6px}.model-tag{white-space:normal;overflow-wrap:anywhere;max-width:260px}
+@media(max-width:600px){.scene-stats{grid-template-columns:1fr;gap:8px}}
+.pool-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.pool-table th,.pool-table td{text-align:left;border-bottom:1px solid var(--line);padding:9px 6px;overflow-wrap:anywhere;vertical-align:top}.pool-table th:nth-child(2){width:70px}.pool-table small{color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">A LIFE OF CONSEQUENCES</div><h1>人生 What if</h1>
+      <div class="sub">出身给你一副牌，选择写下另一种人生</div>
+    </div>
+    <div class="row"><div class="model-tag" id="modelTag">载入模型…</div><button id="btnReconnect" class="ghost">重连</button></div>
+  </div>
+
+  <div id="thinking" class="small muted hidden" role="status">故事正在展开，请稍候<span class="dots"></span></div><div id="err" class="err hidden"></div>
+
+  <details id="modelSettings" class="card model-settings">
+    <summary>模型接口配置 · 可接入自己的模型</summary>
+    <div class="stack" style="margin-top:16px">
+      <label for="providerPick">故事生成服务</label>
+      <select id="providerPick"><option value="workbuddy">托管服务（未配置）</option><option value="custom">自定义兼容接口</option></select>
+      <p class="small muted" style="margin:0">默认服务只在以下五个低价候选内，按系数由低到高选择。配置可在游戏中途切换，已有剧情和人物属性会保留。</p>
+      <div id="workBuddyPool" class="stack">
+        <p class="small muted" style="margin:0">以下为历史适配器示例，不代表当前价格或可用性；开源版本请使用自定义兼容接口。</p>
+        <table class="pool-table"><thead><tr><th>候选模型</th><th>参考系数</th><th>本次状态 / 接口 ID</th></tr></thead><tbody id="poolRows"></tbody></table>
+        <button id="btnTestPool" class="ghost">逐项测试五个候选</button>
+        <span class="small muted">每个接口列表中可用的候选发送一次短故事请求，最多5次，可能消耗额度。未出现在列表中的模型不会猜测ID调用。测试通过后选择其中最便宜的模型，不使用池外回退。</span>
+      </div>
+      <div id="customModelFields" class="stack hidden">
+        <label for="apiBaseUrl">接口基础地址（Base URL）<input id="apiBaseUrl" type="url" spellcheck="false" autocomplete="off" placeholder="https://你的服务地址/v1"></label>
+        <span class="small muted">填写服务商的兼容接口地址，包括需要的 /v1 等前缀。会自动添加 /chat/completions，也支持填写完整的该接口地址。仅支持 Chat Completions 兼容协议；不直接支持其他厂商的原生协议。</span>
+        <label for="apiModel">模型 ID<input id="apiModel" type="text" spellcheck="false" autocomplete="off" placeholder="服务商提供的模型 ID"></label>
+        <label for="apiKey">API Key<input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="仅发送给你填写的接口；本机免密服务可留空"></label>
+        <label class="small"><input id="rememberApiKey" type="checkbox"> 在此浏览器记住 API Key（明文保存在本机，公用电脑不要勾选）</label>
+        <label class="small"><input id="jsonMode" type="checkbox"> 启用 JSON 模式（仅在服务商支持 response_format 时勾选）</label>
+        <p class="small muted" style="margin:0">默认不保存密钥，刷新后需重新填写。接口地址和模型名会保存。剧情与个人素材将发送至你指定的服务；该服务需允许浏览器跨域访问（CORS）。远程接口使用 HTTPS，本机接口可使用 http://127.0.0.1。连接测试会发送一条短消息，可能消耗少量额度。</p>
+      </div>
+      <div class="row" style="flex-wrap:wrap"><button id="btnApplyModel">保存并应用</button><button id="btnTestModel" class="ghost">测试已保存的连接</button><button id="btnForgetKey" class="ghost">清除密钥</button></div>
+      <div id="configStatus" class="small muted" role="status">修改配置后请先保存，再测试。默认服务不可用时，可配置自己的兼容接口。</div>
+    </div>
+  </details>
+
+  <!-- 起点 -->
+  <section id="screen-start" class="stack">
+    <div class="card stack">
+      <details class="guide"><summary>第一次玩？一分钟了解规则</summary><p>① 选出身：18岁开始，不同初始属性与一组有得有失的特性——有的检定更容易、有的更难。也可以填写自己的经历，使用均衡属性开局。</p><p>② 读剧情：第一幕会交代世界背景、当前事件节点，以及你结合这个世界0—18岁的经历。展开「世界 · 势力 · 人物 · 未解伏笔」可随时查主要势力、人物称谓、当前特性和加粗的关键物品/事件。剧情会记住此前所有选择。每次选择推演一年，故事会写出即时后果、数月变化与年末新局面；关键人物、事件和物品优先沿用原作设定，你以当前身份参与其中。</p><p>③ 选行动：每项显示检定属性、成功率和收益代价。掷出1—100，点数不超过成功率即成功；15%—95%的范围保留不确定性。属性与出身特性都会影响胜算（特性有正有负）。选项下方的「经历」表示这次行动使用的属性会增长：成功+2，受挫+3，失败也能长经验。</p><p>④ 看反馈：结算条只讲故事的后果，属性的具体变化看上方属性条的变化即可；正文里不会出现「多了几分」这类记账式描述。成功和受挫都会带来成长；失败也会推动故事。关键事件还可能改写你的特性，改写记录在「当前特性」一节。</p><p>⑤ 看局势：压力影响成功率、机会增加收益；危险度只决定受挫时的代价——越高失败失去越多，越低失手越轻，成功代价固定且约为一半。成功缓解压力并创造机会，受挫则相反；高风险行动增加危险，其他行动降低危险。</p><p>人物属性：健康＝体力与身体状态；影响力＝调动他人与改变局势；财富＝可支配资源；声望＝知名度与信任；非现实＝与非常规力量的联系；才智＝分析学习；共情＝理解与沟通；意志＝抗压与坚持。具体说明会显示在游戏内每项数值下方。</p><p>一局最多30次抉择，前11次不会触发生命终局；此后低健康、高龄、资源枯竭等会增加提前终局的概率。高非现实属性可能改变寿命。故事结束不一定代表死亡。终局的人格侧写会解释这一型的含义、优点和给你的鼓励建议。每个出身都藏着一条不公开的支线，只有你在关键抉择里碰到它，它才会越来越多地浮出水面。浏览器自动存档，网络中断后重试不会重复扣属性或重新掷点。</p></details><h2>命运发了三张牌，你来选起点</h2><p class="small muted" id="birthHint"></p><div id="birthCards" class="birth-grid"></div><h2>或者，从你自己的人生开始（可选）</h2>
+      <p class="small muted" style="margin:0">留空使用所选出身，填写则使用自定义人生和均衡属性。每次选择都会改变属性，属性也决定下一次的胜算。素材和剧情会发送到模型服务，存档保存在此浏览器中。</p>
+      <textarea id="resume" rows="4" placeholder="虚构示例：小林毕业后在一家书店工作，喜欢远足，希望有一天开一家自己的店。"></textarea>
+      <div class="row" style="flex-wrap:wrap">
+        <span class="small muted" style="white-space:nowrap">本局舞台</span>
+        <select id="stagePick"></select>
+        <span class="small muted">故事会发生在哪一部作品的世界里——你是那场戏的亲历者，影响力越高，你能改动的剧情越多</span>
+      </div>
+      <div class="row">
+        <button id="btnStart">开始推演</button>
+        <button id="btnRandom" class="ghost">换一组出身</button>
+        <button id="btnResume" class="ghost hidden">继续上一局</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推演中 -->
+  <section id="screen-play" class="stack hidden">
+    <div class="card">
+      <div class="between"><h2 id="goalText"></h2><span id="chapterText" class="small muted"></span></div><hr><div class="status" id="status"></div><hr><h2>此刻的局势</h2><div id="sceneStats" class="scene-stats"></div><details><summary class="small muted">世界 · 势力 · 人物 · 未解伏笔</summary><div id="storyMemory"></div></details>
+      <div class="small muted" id="spanNote" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="year-head">
+        <h2 id="yearTitle">起点</h2>
+        <span class="age" id="yearAge"></span>
+      </div>
+      <div class="narrative" id="narrative"></div>
+    </div>
+    <div id="majorTip" class="fork-tip hidden">命运分歧点：收益提高，取舍会留下长远后果。</div>
+    <div id="resolution" class="resolution hidden" role="status"></div><div id="optsWrap" class="opts"></div>
+
+    <div class="card">
+      <h2 style="margin-bottom:10px">已走过的路</h2>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+  </section>
+
+  <!-- 终局 -->
+  <section id="screen-end" class="stack hidden">
+    <div class="card">
+      <div class="ending-mark">终 局</div>
+      <h2 id="endTitle" style="margin:10px 0 14px;font-size:20px"></h2>
+      <div class="narrative" id="endText"></div>
+      <hr>
+      <div class="between">
+        <span class="small muted" id="endStat"></span>
+        <div class="row">
+          <button id="btnCopy" class="ghost">复制结局</button>
+          <button id="btnAgain">再开一局</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:10px">你的人格侧写</h2>
+      <div class="mbti-card">
+        <div class="mbti-code" id="endMbti"></div>
+        <div class="mbti-reason">
+          <div class="mbti-name" id="endMbtiName"></div>
+          <div id="endMbtiDesc"></div>
+        </div>
+      </div>
+      <div class="mbti-blocks">
+        <div class="mbti-block"><b>为什么是你</b><p id="endMbtiReason"></p></div>
+        <div class="mbti-block"><b>你的光</b><p id="endMbtiStrengths"></p></div>
+        <div class="mbti-block"><b>给你的话</b><p id="endMbtiAdvice"></p></div>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">由一整局的选择气质、出身与世界背景推得，不是一次测试的结果；人格没有优劣，只有不同的光与盲区。</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:4px">另一段人生</h2>
+      <p class="small muted" style="margin:0 0 12px">把所有选择与那年发生的事，串成一篇可以单独读的短文</p>
+      <div class="novel" id="endNovel"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:10px">完整人生线</h2>
+      <p class="small muted" style="margin:0 0 10px">现在揭晓：当时每一次选择，分别属于哪条线</p>
+      <ul class="timeline" id="endTimeline"></ul>
+    </div>
+  </section>
+
+  <div class="footer">本局内容由大模型实时生成，仅为虚构推演，不构成任何人生建议</div>
+</div>
+
+
+<script src="model-client.js"></script>
+<script src="mechanics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

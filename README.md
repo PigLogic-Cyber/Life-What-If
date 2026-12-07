@@ -1,2 +1,41 @@
-# Life-What-If
-A game of staring a rogue-like fantasy life. Using Vibe Coding
+# 人生 What if
+
+一个使用大语言模型叙事、本地规则结算的人生模拟小游戏。模型负责叙事，代码负责命运。
+
+## 本地运行
+
+在项目目录运行：
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+浏览器访问 http://127.0.0.1:8000 。展开「模型接口配置」，选择「自定义兼容接口」，填写你自己的 Base URL、模型 ID 和 API Key，保存并测试连接。支持 Chat Completions 兼容服务；本机免密服务可不填写 Key。
+
+开源版本不包含原作者的托管服务凭证、私有接口、分享链接或个人素材。历史 WorkBuddy 适配器保留用于参考，未配置且不加载其 SDK。
+
+## 隐私与密钥
+
+- 游戏素材和剧情会发送至你指定的模型服务，请使用虚构或脱敏素材。
+- API Key 默认仅保存在页面内存；只有主动选择记住密钥才会存入此浏览器的 localStorage。共享电脑不要启用。
+- 本项目是浏览器客户端。个人本机使用可填写自己的密钥；公开部署不要把服务端密钥写进前端，应使用具备鉴权和限流的后端代理。
+- 接口需允许当前网页来源的 CORS 请求；远程地址要求 HTTPS，本机回环地址可使用 HTTP。
+- 不要提交 .env、浏览器存档、导出文件、日志或真实密钥。
+
+## 检查与测试
+
+需要 Node.js，测试使用模拟服务，不调用真实模型：
+
+```sh
+node --test tests.cjs model-client.tests.cjs
+```
+
+## 文件
+
+- index.html：界面
+- app.js：游戏流程、叙事与存档
+- mechanics.js：出身、属性与本地检定
+- model-client.js：兼容接口客户端
+- database/worlds.txt：世界设定
+
+世界设定涉及经典作品舞台，使用和再发布时请自行核实相关权利；本仓库未附加新的授权声明。
